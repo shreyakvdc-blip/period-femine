@@ -1,0 +1,601 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FloBloom — Period Cycle Tracker</title>
+    <meta name="description" content="Track your menstrual cycle with ease. Beautiful insights, predictions, and health tips powered by smart analytics.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Floating Decorative Blobs -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span class="logo-icon">✿</span>
+                <span class="logo-text">FloBloom</span>
+            </a>
+            <div class="nav-links">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#tracker" class="nav-link">Tracker</a>
+                <a href="#calendar" class="nav-link">Calendar</a>
+                <a href="#insights" class="nav-link">Insights</a>
+                <a href="#tips" class="nav-link">Tips</a>
+            </div>
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-content">
+                <p class="hero-tag">🌸 Smart Period Tracking</p>
+                <h1 class="hero-title">
+                    Understand Your 
+                    <span class="gradient-text">Cycle</span>,
+                    <br>Embrace Your 
+                    <span class="gradient-text-alt">Rhythm</span>
+                </h1>
+                <p class="hero-desc">
+                    Track your menstrual cycle with beautiful insights and accurate predictions. 
+                    FloBloom uses smart analytics to help you understand your body better.
+                </p>
+                <div class="hero-actions">
+                    <a href="#tracker" class="btn btn-primary">
+                        <span>Start Tracking</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                    <a href="#insights" class="btn btn-outline">View Insights</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <span class="stat-number" data-target="28">0</span>
+                        <span class="stat-label">Avg Cycle Days</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number" data-target="5">0</span>
+                        <span class="stat-label">Period Duration</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number" data-target="14">0</span>
+                        <span class="stat-label">Ovulation Day</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="cycle-ring">
+                    <svg viewBox="0 0 300 300" class="ring-svg">
+                        <defs>
+                            <linearGradient id="ringGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#e84393"/>
+                                <stop offset="100%" style="stop-color:#fd79a8"/>
+                            </linearGradient>
+                            <linearGradient id="ringGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#a29bfe"/>
+                                <stop offset="100%" style="stop-color:#6c5ce7"/>
+                            </linearGradient>
+                            <linearGradient id="ringGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#55efc4"/>
+                                <stop offset="100%" style="stop-color:#00b894"/>
+                            </linearGradient>
+                            <linearGradient id="ringGrad4" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#ffeaa7"/>
+                                <stop offset="100%" style="stop-color:#fdcb6e"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Menstrual phase arc -->
+                        <circle cx="150" cy="150" r="130" fill="none" stroke="url(#ringGrad1)" stroke-width="18" stroke-dasharray="146 672" stroke-dashoffset="0" stroke-linecap="round" class="phase-arc arc-menstrual"/>
+                        <!-- Follicular phase arc -->
+                        <circle cx="150" cy="150" r="130" fill="none" stroke="url(#ringGrad2)" stroke-width="18" stroke-dasharray="234 584" stroke-dashoffset="-146" stroke-linecap="round" class="phase-arc arc-follicular"/>
+                        <!-- Ovulation arc -->
+                        <circle cx="150" cy="150" r="130" fill="none" stroke="url(#ringGrad3)" stroke-width="18" stroke-dasharray="58 760" stroke-dashoffset="-380" stroke-linecap="round" class="phase-arc arc-ovulation"/>
+                        <!-- Luteal phase arc -->
+                        <circle cx="150" cy="150" r="130" fill="none" stroke="url(#ringGrad4)" stroke-width="18" stroke-dasharray="234 584" stroke-dashoffset="-438" stroke-linecap="round" class="phase-arc arc-luteal"/>
+                    </svg>
+                    <div class="ring-center">
+                        <span class="ring-day" id="currentCycleDay">Day 12</span>
+                        <span class="ring-phase" id="currentPhase">Follicular</span>
+                        <span class="ring-emoji">🌷</span>
+                    </div>
+                    <!-- Phase Labels around ring -->
+                    <div class="phase-label label-menstrual">🩸 Menstrual</div>
+                    <div class="phase-label label-follicular">🌱 Follicular</div>
+                    <div class="phase-label label-ovulation">🥚 Ovulation</div>
+                    <div class="phase-label label-luteal">🌙 Luteal</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tracker / Input Section -->
+    <section class="tracker-section" id="tracker">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">📝 Log Your Cycle</span>
+                <h2 class="section-title">Track Your <span class="gradient-text">Period</span></h2>
+                <p class="section-desc">Enter your cycle details below to get personalized predictions and insights.</p>
+            </div>
+
+            <div class="tracker-grid">
+                <!-- Input Form -->
+                <div class="glass-card tracker-form-card">
+                    <h3 class="card-title">
+                        <span class="card-icon">📅</span>
+                        Cycle Information
+                    </h3>
+                    <form id="cycleForm" class="cycle-form">
+                        <div class="form-group">
+                            <label for="lastPeriodDate">Last Period Start Date</label>
+                            <input type="date" id="lastPeriodDate" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="cycleLength">Cycle Length (days)</label>
+                                <input type="number" id="cycleLength" min="21" max="40" value="28" required>
+                                <span class="form-hint">Typically 21–35 days</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="periodDuration">Period Duration (days)</label>
+                                <input type="number" id="periodDuration" min="2" max="10" value="5" required>
+                                <span class="form-hint">Typically 3–7 days</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="flowIntensity">Flow Intensity</label>
+                            <div class="flow-selector" id="flowSelector">
+                                <button type="button" class="flow-btn" data-value="light">
+                                    <span class="flow-icon">💧</span>
+                                    <span>Light</span>
+                                </button>
+                                <button type="button" class="flow-btn active" data-value="medium">
+                                    <span class="flow-icon">💧💧</span>
+                                    <span>Medium</span>
+                                </button>
+                                <button type="button" class="flow-btn" data-value="heavy">
+                                    <span class="flow-icon">💧💧💧</span>
+                                    <span>Heavy</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Symptoms (select all that apply)</label>
+                            <div class="symptoms-grid" id="symptomsGrid">
+                                <label class="symptom-chip"><input type="checkbox" value="cramps"><span>😣 Cramps</span></label>
+                                <label class="symptom-chip"><input type="checkbox" value="headache"><span>🤕 Headache</span></label>
+                                <label class="symptom-chip"><input type="checkbox" value="bloating"><span>🫧 Bloating</span></label>
+                                <label class="symptom-chip"><input type="checkbox" value="fatigue"><span>😴 Fatigue</span></label>
+                                <label class="symptom-chip"><input type="checkbox" value="mood-swings"><span>🎭 Mood Swings</span></label>
+                                <label class="symptom-chip"><input type="checkbox" value="acne"><span>🔴 Acne</span></label>
+                                <label class="symptom-chip"><input type="checkbox" value="backpain"><span>🦴 Back Pain</span></label>
+                                <label class="symptom-chip"><input type="checkbox" value="cravings"><span>🍫 Cravings</span></label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="moodSelect">Current Mood</label>
+                            <div class="mood-selector" id="moodSelector">
+                                <button type="button" class="mood-btn" data-value="great" title="Great">😊</button>
+                                <button type="button" class="mood-btn" data-value="good" title="Good">🙂</button>
+                                <button type="button" class="mood-btn active" data-value="okay" title="Okay">😐</button>
+                                <button type="button" class="mood-btn" data-value="low" title="Low">😔</button>
+                                <button type="button" class="mood-btn" data-value="terrible" title="Terrible">😢</button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="notes">Notes (optional)</label>
+                            <textarea id="notes" rows="3" placeholder="How are you feeling today?"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
+                            <span>Save & Get Predictions</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Predictions Panel -->
+                <div class="predictions-panel">
+                    <div class="glass-card prediction-card" id="nextPeriodCard">
+                        <div class="prediction-icon">🩸</div>
+                        <div class="prediction-info">
+                            <h4>Next Period</h4>
+                            <p class="prediction-date" id="nextPeriodDate">—</p>
+                            <p class="prediction-countdown" id="nextPeriodCountdown">Enter your details to see</p>
+                        </div>
+                    </div>
+                    <div class="glass-card prediction-card" id="ovulationCard">
+                        <div class="prediction-icon">🥚</div>
+                        <div class="prediction-info">
+                            <h4>Ovulation Window</h4>
+                            <p class="prediction-date" id="ovulationDate">—</p>
+                            <p class="prediction-countdown" id="ovulationCountdown">Most fertile days</p>
+                        </div>
+                    </div>
+                    <div class="glass-card prediction-card" id="fertileCard">
+                        <div class="prediction-icon">🌸</div>
+                        <div class="prediction-info">
+                            <h4>Fertile Window</h4>
+                            <p class="prediction-date" id="fertileDate">—</p>
+                            <p class="prediction-countdown" id="fertileCountdown">Higher chance of conception</p>
+                        </div>
+                    </div>
+                    <div class="glass-card prediction-card" id="pmsCard">
+                        <div class="prediction-icon">⚡</div>
+                        <div class="prediction-info">
+                            <h4>PMS Alert</h4>
+                            <p class="prediction-date" id="pmsDate">—</p>
+                            <p class="prediction-countdown" id="pmsCountdown">Prepare for symptoms</p>
+                        </div>
+                    </div>
+                    <div class="glass-card current-phase-card" id="phaseDetailCard">
+                        <h4>Current Phase</h4>
+                        <div class="phase-detail-icon" id="phaseIcon">🌱</div>
+                        <p class="phase-detail-name" id="phaseName">Follicular Phase</p>
+                        <p class="phase-detail-desc" id="phaseDesc">Your body is preparing for ovulation. Energy levels are rising!</p>
+                        <div class="phase-progress">
+                            <div class="phase-progress-bar" id="phaseProgressBar" style="width: 40%"></div>
+                        </div>
+                        <p class="phase-progress-text" id="phaseProgressText">Day 8 of 14</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calendar Section -->
+    <section class="calendar-section" id="calendar">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">📆 Cycle Calendar</span>
+                <h2 class="section-title">Your <span class="gradient-text">Monthly</span> View</h2>
+                <p class="section-desc">Visual overview of your cycle phases, predicted periods, and fertile windows.</p>
+            </div>
+            <div class="calendar-wrapper glass-card">
+                <div class="calendar-nav">
+                    <button class="cal-nav-btn" id="prevMonth" aria-label="Previous month">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                    </button>
+                    <h3 class="cal-month-title" id="calMonthTitle">March 2026</h3>
+                    <button class="cal-nav-btn" id="nextMonth" aria-label="Next month">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                    </button>
+                </div>
+                <div class="calendar-legend">
+                    <span class="legend-item"><span class="legend-dot period-dot"></span> Period</span>
+                    <span class="legend-item"><span class="legend-dot fertile-dot"></span> Fertile</span>
+                    <span class="legend-item"><span class="legend-dot ovulation-dot"></span> Ovulation</span>
+                    <span class="legend-item"><span class="legend-dot pms-dot"></span> PMS</span>
+                    <span class="legend-item"><span class="legend-dot today-dot"></span> Today</span>
+                </div>
+                <div class="calendar-grid">
+                    <div class="cal-header">Sun</div>
+                    <div class="cal-header">Mon</div>
+                    <div class="cal-header">Tue</div>
+                    <div class="cal-header">Wed</div>
+                    <div class="cal-header">Thu</div>
+                    <div class="cal-header">Fri</div>
+                    <div class="cal-header">Sat</div>
+                </div>
+                <div class="calendar-days" id="calendarDays">
+                    <!-- Days will be generated by JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Insights Section -->
+    <section class="insights-section" id="insights">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">📊 Analytics</span>
+                <h2 class="section-title">Cycle <span class="gradient-text">Insights</span></h2>
+                <p class="section-desc">Understand your patterns with simulated historical data and visual analytics.</p>
+            </div>
+
+            <div class="insights-grid">
+                <!-- Cycle Length Chart -->
+                <div class="glass-card chart-card">
+                    <h4 class="chart-title">Cycle Length History</h4>
+                    <p class="chart-subtitle">Last 6 months</p>
+                    <div class="bar-chart" id="cycleLengthChart">
+                        <!-- Generated by JS -->
+                    </div>
+                    <div class="chart-avg">
+                        <span>Average: </span>
+                        <strong id="avgCycleLength">28 days</strong>
+                    </div>
+                </div>
+
+                <!-- Period Duration Chart -->
+                <div class="glass-card chart-card">
+                    <h4 class="chart-title">Period Duration</h4>
+                    <p class="chart-subtitle">Last 6 months</p>
+                    <div class="bar-chart" id="periodDurationChart">
+                        <!-- Generated by JS -->
+                    </div>
+                    <div class="chart-avg">
+                        <span>Average: </span>
+                        <strong id="avgPeriodDuration">5 days</strong>
+                    </div>
+                </div>
+
+                <!-- Symptom Frequency -->
+                <div class="glass-card chart-card">
+                    <h4 class="chart-title">Top Symptoms</h4>
+                    <p class="chart-subtitle">Frequency over 6 cycles</p>
+                    <div class="symptom-bars" id="symptomBars">
+                        <!-- Generated by JS -->
+                    </div>
+                </div>
+
+                <!-- Mood Tracker -->
+                <div class="glass-card chart-card">
+                    <h4 class="chart-title">Mood Trend</h4>
+                    <p class="chart-subtitle">Across cycle phases</p>
+                    <div class="mood-chart" id="moodChart">
+                        <!-- Generated by JS -->
+                    </div>
+                </div>
+
+                <!-- Cycle Regularity -->
+                <div class="glass-card stat-overview-card">
+                    <h4 class="chart-title">Cycle Overview</h4>
+                    <div class="overview-stats">
+                        <div class="overview-item">
+                            <div class="overview-ring">
+                                <svg viewBox="0 0 80 80">
+                                    <circle cx="40" cy="40" r="34" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="6"/>
+                                    <circle cx="40" cy="40" r="34" fill="none" stroke="url(#ringGrad1)" stroke-width="6" stroke-dasharray="171 43" stroke-linecap="round" class="animate-ring"/>
+                                </svg>
+                                <span class="overview-pct">80%</span>
+                            </div>
+                            <span class="overview-label">Regularity</span>
+                        </div>
+                        <div class="overview-item">
+                            <div class="overview-ring">
+                                <svg viewBox="0 0 80 80">
+                                    <circle cx="40" cy="40" r="34" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="6"/>
+                                    <circle cx="40" cy="40" r="34" fill="none" stroke="#a29bfe" stroke-width="6" stroke-dasharray="150 64" stroke-linecap="round" class="animate-ring"/>
+                                </svg>
+                                <span class="overview-pct">70%</span>
+                            </div>
+                            <span class="overview-label">Prediction Accuracy</span>
+                        </div>
+                        <div class="overview-item">
+                            <div class="overview-ring">
+                                <svg viewBox="0 0 80 80">
+                                    <circle cx="40" cy="40" r="34" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="6"/>
+                                    <circle cx="40" cy="40" r="34" fill="none" stroke="#55efc4" stroke-width="6" stroke-dasharray="192 22" stroke-linecap="round" class="animate-ring"/>
+                                </svg>
+                                <span class="overview-pct">90%</span>
+                            </div>
+                            <span class="overview-label">Data Logged</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cycle Phase Donut -->
+                <div class="glass-card chart-card">
+                    <h4 class="chart-title">Phase Breakdown</h4>
+                    <p class="chart-subtitle">Current cycle distribution</p>
+                    <div class="donut-container">
+                        <svg viewBox="0 0 200 200" class="donut-chart">
+                            <circle cx="100" cy="100" r="70" fill="none" stroke="url(#ringGrad1)" stroke-width="30" stroke-dasharray="79 361" stroke-dashoffset="110" class="donut-segment"/>
+                            <circle cx="100" cy="100" r="70" fill="none" stroke="url(#ringGrad2)" stroke-width="30" stroke-dasharray="126 314" stroke-dashoffset="31" class="donut-segment"/>
+                            <circle cx="100" cy="100" r="70" fill="none" stroke="url(#ringGrad3)" stroke-width="30" stroke-dasharray="32 408" stroke-dashoffset="-95" class="donut-segment"/>
+                            <circle cx="100" cy="100" r="70" fill="none" stroke="url(#ringGrad4)" stroke-width="30" stroke-dasharray="126 314" stroke-dashoffset="-127" class="donut-segment"/>
+                        </svg>
+                        <div class="donut-legend">
+                            <div class="donut-legend-item"><span style="background:linear-gradient(135deg,#e84393,#fd79a8)"></span> Menstrual (18%)</div>
+                            <div class="donut-legend-item"><span style="background:linear-gradient(135deg,#a29bfe,#6c5ce7)"></span> Follicular (29%)</div>
+                            <div class="donut-legend-item"><span style="background:linear-gradient(135deg,#55efc4,#00b894)"></span> Ovulation (7%)</div>
+                            <div class="donut-legend-item"><span style="background:linear-gradient(135deg,#ffeaa7,#fdcb6e)"></span> Luteal (46%)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Health Tips Section -->
+    <section class="tips-section" id="tips">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">💡 Wellness</span>
+                <h2 class="section-title">Phase-Based <span class="gradient-text">Tips</span></h2>
+                <p class="section-desc">Tailored recommendations based on your current cycle phase.</p>
+            </div>
+
+            <div class="tips-tabs">
+                <button class="tip-tab active" data-phase="menstrual">🩸 Menstrual</button>
+                <button class="tip-tab" data-phase="follicular">🌱 Follicular</button>
+                <button class="tip-tab" data-phase="ovulation">🥚 Ovulation</button>
+                <button class="tip-tab" data-phase="luteal">🌙 Luteal</button>
+            </div>
+
+            <div class="tips-content" id="tipsContent">
+                <!-- Menstrual Tips -->
+                <div class="tips-panel active" data-phase="menstrual">
+                    <div class="tips-grid">
+                        <div class="tip-card">
+                            <div class="tip-icon">🍵</div>
+                            <h5>Nutrition</h5>
+                            <p>Focus on iron-rich foods like spinach, lentils, and lean red meat. Stay hydrated with warm herbal teas like chamomile or ginger.</p>
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-icon">🧘‍♀️</div>
+                            <h5>Exercise</h5>
+                            <p>Opt for gentle exercises like yoga, stretching, or light walks. Listen to your body and rest when needed.</p>
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-icon">😌</div>
+                            <h5>Self-Care</h5>
+                            <p>Use a heating pad for cramps. Take warm baths with Epsom salts. Prioritize sleep with at least 8 hours.</p>
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-icon">🧠</div>
+                            <h5>Mental Health</h5>
+                            <p>Practice mindfulness and journaling. It's okay to slow down and take breaks. Communicate your needs to others.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Follicular Tips -->
+                <div class="tips-panel" data-phase="follicular">
+                    <div class="tips-grid">
+                        <div class="tip-card">
+                            <div class="tip-icon">🥗</div>
+                            <h5>Nutrition</h5>
+                            <p>Eat fresh, light foods. Include fermented foods like yogurt and kimchi. Add flaxseeds and sprouted grains.</p>
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-icon">🏃‍♀️</div>
+                            <h5>Exercise</h5>
+                            <p>Energy is rising! Try cardio, hiking, dancing, or circuit training. This is a great time to challenge yourself.</p>
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-icon">🎨</div>
+                            <h5>Creativity</h5>
+                            <p>Your brain is primed for new ideas. Start new projects, brainstorm, and socialize. Estrogen boosts creativity!</p>
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-icon">📋</div>
+                            <h5>Productivity</h5>
+                            <p>Best time for planning and strategy. Schedule important meetings, set goals, and start new habits.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Ovulation Tips -->
+                <div class="tips-panel" data-phase="ovulation">
+                    <div class="tips-grid">
+                        <div class="tip-card">
+                            <div class="tip-icon">🥑</div>
+                            <h5>Nutrition</h5>
+                            <p>Support hormone balance with healthy fats like avocado and nuts. Eat fiber-rich vegetables and whole grains.</p>
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-icon">💪</div>
+                            <h5>Exercise</h5>
+                            <p>Peak energy! Go for high-intensity workouts, weightlifting, or competitive sports. You're at your strongest.</p>
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-icon">💬</div>
+                            <h5>Social</h5>
+                            <p>Communication skills peak during ovulation. Great time for presentations, dates, and social events.</p>
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-icon">❤️</div>
+                            <h5>Fertility</h5>
+                            <p>This is your most fertile window. If trying to conceive, focus on this period. Track basal body temperature.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Luteal Tips -->
+                <div class="tips-panel" data-phase="luteal">
+                    <div class="tips-grid">
+                        <div class="tip-card">
+                            <div class="tip-icon">🍠</div>
+                            <h5>Nutrition</h5>
+                            <p>Combat cravings with complex carbs like sweet potatoes and brown rice. Magnesium-rich foods like dark chocolate help with PMS.</p>
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-icon">🚶‍♀️</div>
+                            <h5>Exercise</h5>
+                            <p>Gradually reduce intensity. Switch to Pilates, swimming, or moderate-paced walking. Avoid overexertion.</p>
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-icon">🛁</div>
+                            <h5>Self-Care</h5>
+                            <p>PMS may set in. Practice stress management. Organize your space, prepare comfort items, and wind down earlier.</p>
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-icon">📝</div>
+                            <h5>Planning</h5>
+                            <p>Good time for detailed, methodical work. Review, edit, and refine. Nest and prepare for the upcoming cycle.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cycle Log / History Section -->
+    <section class="history-section" id="history">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">📋 History</span>
+                <h2 class="section-title">Cycle <span class="gradient-text">Log</span></h2>
+                <p class="section-desc">Your recorded cycles and symptoms over time.</p>
+            </div>
+            <div class="glass-card history-table-card">
+                <div class="history-table-wrapper">
+                    <table class="history-table" id="historyTable">
+                        <thead>
+                            <tr>
+                                <th>Start Date</th>
+                                <th>Cycle Length</th>
+                                <th>Period Duration</th>
+                                <th>Flow</th>
+                                <th>Mood</th>
+                                <th>Symptoms</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyBody">
+                            <!-- Generated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <span class="logo-icon">✿</span>
+                        <span class="logo-text">FloBloom</span>
+                    </a>
+                    <p>Empowering women to understand their bodies through smart, beautiful cycle tracking.</p>
+                </div>
+                <div class="footer-links">
+                    <h5>Quick Links</h5>
+                    <a href="#home">Home</a>
+                    <a href="#tracker">Tracker</a>
+                    <a href="#calendar">Calendar</a>
+                    <a href="#insights">Insights</a>
+                </div>
+                <div class="footer-links">
+                    <h5>Resources</h5>
+                    <a href="#tips">Health Tips</a>
+                    <a href="#history">Cycle Log</a>
+                    <a href="#insights">Analytics</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 FloBloom. Made with 💜 for women everywhere.</p>
+                <p class="disclaimer">⚕️ This is a tracking tool, not medical advice. Always consult a healthcare professional.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span class="toast-icon">✅</span>
+        <span class="toast-message" id="toastMessage">Cycle data saved!</span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
